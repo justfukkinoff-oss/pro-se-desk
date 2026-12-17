@@ -1,0 +1,7 @@
+node_modules/
+dist/
+freebuff-sites-build/
+out/
+.vite/
+*.log
+.DS_Store
