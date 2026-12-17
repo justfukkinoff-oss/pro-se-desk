@@ -22,9 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           cat .bootstrap/part-* | base64 -d > /tmp/native-src.tar.xz
-          ls -l /tmp/native-src.tar.xz
           sha256sum /tmp/native-src.tar.xz
-          tar -tJf /tmp/native-src.tar.xz | head -3
           tar -xJf /tmp/native-src.tar.xz -C .
           git rm -rf --ignore-unmatch index.html package.json tsconfig.json vite.config.ts public src
           git rm -rf --ignore-unmatch .bootstrap
