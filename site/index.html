@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Se Desk — native Android app</title>
+<style>
+  :root { --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --blue-dark:#1d4ed8; --soft:#eff6ff; --bg:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  main { max-width:680px; margin:0 auto; padding:48px 20px 64px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px 26px; box-shadow:0 10px 30px rgba(15,23,42,.06); }
+  .tag { display:inline-block; background:var(--soft); color:var(--blue-dark); font-weight:700; font-size:12px; letter-spacing:.04em; text-transform:uppercase; padding:5px 11px; border-radius:999px; }
+  h1 { font-size:34px; line-height:1.15; margin:14px 0 10px; letter-spacing:-.02em; }
+  p { color:var(--ink2); margin:0 0 14px; }
+  .lead { font-size:17px; }
+  .btn { display:block; text-align:center; text-decoration:none; background:var(--blue); color:#fff; font-weight:700; font-size:17px; padding:15px 22px; border-radius:12px; margin:22px 0 10px; }
+  .btn:hover { background:var(--blue-dark); }
+  .meta { text-align:center; color:var(--muted); font-size:13px; margin:0 0 22px; }
+  ul { padding-left:20px; margin:10px 0 18px; color:var(--ink2); }
+  li { margin:6px 0; }
+  .small { font-size:13px; color:var(--muted); }
+  code { background:var(--bg); padding:1px 5px; border-radius:5px; font-size:13px; }
+  .note { background:var(--soft); border:1px solid #bfdbfe; border-radius:12px; padding:12px 14px; font-size:13.5px; color:var(--ink2); margin-top:22px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <span class="tag">Native Android · v1.0.0</span>
+    <h1>Pro Se Desk</h1>
+    <p class="lead">A private case-file assistant for people who represent themselves in court. It runs as a real native Android app on your phone. No browser, no WebView, no account, no server.</p>
+
+    <a class="btn" href="https://github.com/justfukkinoff-oss/pro-se-desk/releases/latest/download/pro-se-desk.apk">Download pro-se-desk.apk</a>
+    <p class="meta">Android 8.0+ · about 0.1 MB · signed debug build</p>
+
+    <p><strong>What it does</strong></p>
+    <ul>
+      <li>Chat with any OpenAI-compatible provider and model.</li>
+      <li>Stream answers and cite passages from your own documents.</li>
+      <li>Connect MCP tools such as DeepWiki, GitMCP and Context7.</li>
+      <li>Keep cases, documents, memories, deadlines and drafts on the phone in a private SQLite database.</li>
+    </ul>
+
+    <p><strong>What it does not do</strong></p>
+    <ul>
+      <li>No PDF or image OCR. Add documents by pasting text or importing <code>.txt</code> / <code>.md</code> files.</li>
+      <li>No legal advice. Check every citation, date and rule before you file.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Install:</strong> open the APK on your phone. If Android asks, allow "Install unknown apps" for the browser or file manager you used. The old web app is gone. This page only links to the native APK.
+    </div>
+    <p class="small" style="margin-top:18px">Source code and build steps: <a href="https://github.com/justfukkinoff-oss/pro-se-desk">github.com/justfukkinoff-oss/pro-se-desk</a></p>
+  </div>
+</main>
+</body>
+</html>
