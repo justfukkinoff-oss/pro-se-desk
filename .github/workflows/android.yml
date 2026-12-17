@@ -1,0 +1,53 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Core protocol tests
+        run: bash android/test-core.sh
+
+      - name: Build native APK
+        run: bash android/build.sh "$GITHUB_WORKSPACE/pro-se-desk.apk"
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="android-latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" pro-se-desk.apk --clobber
+          else
+            gh release create "$TAG" pro-se-desk.apk \
+              --title "Pro Se Desk APK (latest)" \
+              --notes "Native Android app. Download pro-se-desk.apk and open it on your phone. Built from the latest commit on main." \
+              --latest
+          fi
